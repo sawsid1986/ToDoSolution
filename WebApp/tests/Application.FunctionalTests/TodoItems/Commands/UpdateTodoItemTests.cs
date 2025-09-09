@@ -1,0 +1,47 @@
+﻿using WebApp.Application.TodoItems.Commands.CreateTodoItem;
+using WebApp.Application.TodoItems.Commands.UpdateTodoItem;
+using WebApp.Application.TodoLists.Commands.CreateTodoList;
+using WebApp.Domain.Entities;
+
+using static WebApp.Application.FunctionalTests.Testing;
+
+namespace WebApp.Application.FunctionalTests.TodoItems.Commands;
+public class UpdateTodoItemTests : BaseTestFixture
+{
+    [Test]
+    public async Task ShouldRequireValidTodoItemId()
+    {
+        var command = new UpdateTodoItemCommand { Id = 99, Title = "New Title" };
+        await Should.ThrowAsync<NotFoundException>(() => SendAsync(command));
+    }
+
+    [Test]
+    public async Task ShouldUpdateTodoItem()
+    {
+        var listId = await SendAsync(new CreateTodoListCommand
+        {
+            Title = "New List"
+        });
+
+        var itemId = await SendAsync(new CreateTodoItemCommand
+        {
+            ListId = listId,
+            Title = "New Item"
+        });
+
+        var command = new UpdateTodoItemCommand
+        {
+            Id = itemId,
+            Title = "Updated Item Title"
+        };
+
+        await SendAsync(command);
+
+        var item = await FindAsync<TodoItem>(itemId);
+
+        item.ShouldNotBeNull();
+        item!.Title.ShouldBe(command.Title);
+        item.LastModifiedBy.ShouldNotBeNull();
+        item.LastModified.ShouldBe(DateTime.Now, TimeSpan.FromMilliseconds(10000));
+    }
+}
