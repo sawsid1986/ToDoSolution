@@ -3,6 +3,7 @@ import { APP_ID, NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { StoreModule } from '@ngrx/store';
 
 import { ModalModule } from 'ngx-bootstrap/modal';
 
@@ -14,6 +15,7 @@ import { FetchDataComponent } from './fetch-data/fetch-data.component';
 import { TodoComponent } from './todo/todo.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LoginComponent } from './login/login.component';
+import { appReducer } from './app.reducer';
 
 @NgModule({
     declarations: [
@@ -37,7 +39,8 @@ import { LoginComponent } from './login/login.component';
             { path: 'login', component: LoginComponent }
         ]),
         BrowserAnimationsModule,
-        ModalModule.forRoot()],
+        ModalModule.forRoot(),
+        StoreModule.forRoot(appReducer)],
     providers: [
         { provide: APP_ID, useValue: 'ng-cli-universal' },
         provideHttpClient(withInterceptorsFromDi())

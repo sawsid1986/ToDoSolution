@@ -35,13 +35,20 @@
 
   <ItemGroup>
     <!-- Don't publish the SPA source files, but do show them in the project files list -->
+    <Compile Remove="ClientApp\src\app\core\auth\**" />
     <Content Remove="$(SpaRoot)**" />
+    <Content Remove="ClientApp\src\app\core\auth\**" />
+    <EmbeddedResource Remove="ClientApp\src\app\core\auth\**" />
     <None Remove="$(SpaRoot)**" />
+    <None Remove="ClientApp\src\app\core\auth\**" />
     <None Include="$(SpaRoot)**" Exclude="$(SpaRoot)node_modules\**" />
   </ItemGroup>
 
   <ItemGroup>
     <None Remove="ClientApp\src\app\core\auth.service.ts" />
+    <None Remove="ClientApp\src\app\login\login.effects.ts" />
+    <None Remove="ClientApp\src\app\login\login.reducer.ts" />
+    <None Remove="ClientApp\src\app\login\login.selectors.ts" />
   </ItemGroup>
 
   <ItemGroup>
