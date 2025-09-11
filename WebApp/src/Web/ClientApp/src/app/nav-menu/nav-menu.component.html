@@ -21,19 +21,22 @@
               [routerLinkActiveOptions]="{ exact: true }">
             <a class="nav-link text-dark" [routerLink]="['/']">Home</a>
           </li>
-          <li class="nav-item" [routerLinkActive]="['link-active']">
+          <li *ngIf="isAuthenticated$ | async" class="nav-item" [routerLinkActive]="['link-active']">
             <a class="nav-link text-dark" [routerLink]="['/counter']">Counter</a>
           </li>
-          <li class="nav-item" [routerLinkActive]="['link-active']">
+          <li *ngIf="isAuthenticated$ | async" class="nav-item" [routerLinkActive]="['link-active']">
             <a class="nav-link text-dark" [routerLink]="['/fetch-data']">Fetch data</a>
           </li>
-          <li class="nav-item" [routerLinkActive]="['link-active']">
+          <li *ngIf="isAuthenticated$ | async" class="nav-item" [routerLinkActive]="['link-active']">
             <a class="nav-link text-dark" [routerLink]="['/todo']">Todo</a>
           </li>
           <li class="nav-item">
             <a class="nav-link text-dark" href="/api" target="_blank">API</a>
           </li>
-          <li class="nav-item">
+          <li *ngIf="isAuthenticated$ | async" class="nav-item">
+            <span>Welcome, <strong>{{userName$ | async }}</strong></span> <button (click)="logoutUser()" class="btn btn-primary">Logout</button>
+          </li>
+          <li *ngIf="!(isAuthenticated$ | async)" class="nav-item">
             <a class="nav-link text-dark" href="/login">Login</a>
           </li>
         </ul>

@@ -306,6 +306,41 @@
         }
       }
     },
+    "/api/Token": {
+      "post": {
+        "tags": [
+          "Token"
+        ],
+        "operationId": "Authenticate",
+        "requestBody": {
+          "x-name": "authenticateRequest",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthenticateRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": ""
+          }
+        }
+      }
+    },
     "/api/WeatherForecasts": {
       "get": {
         "tags": [
@@ -557,6 +592,18 @@
           "title": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "AuthenticateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "userName": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
           }
         }
       },

@@ -6,7 +6,6 @@ public class WeatherForecasts : EndpointGroupBase
 {
     public override void Map(RouteGroupBuilder groupBuilder)
     {
-
         groupBuilder.MapGet(GetWeatherForecasts);
     }
 
