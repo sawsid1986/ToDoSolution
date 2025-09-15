@@ -16,6 +16,7 @@ import { TodoComponent } from './todo/todo.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LoginComponent } from './login/login.component';
 import { appReducer } from './app.reducer';
+import { AuthInterceptor } from './core/auth/auth.interceptor';
 
 @NgModule({
     declarations: [
@@ -42,7 +43,8 @@ import { appReducer } from './app.reducer';
         ModalModule.forRoot(),
         StoreModule.forRoot(appReducer)],
     providers: [
-        { provide: APP_ID, useValue: 'ng-cli-universal' },
+      { provide: APP_ID, useValue: 'ng-cli-universal' },
+      { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
         provideHttpClient(withInterceptorsFromDi())
     ]
 })

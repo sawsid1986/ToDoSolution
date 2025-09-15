@@ -28,7 +28,7 @@ public class JwtHelper
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],
             claims: claims,
-            expires: DateTime.Now.AddDays(7), // Set appropriate expiration
+            expires: DateTime.Now.AddMinutes(20), // Set appropriate expiration
             signingCredentials: creds
         );
 

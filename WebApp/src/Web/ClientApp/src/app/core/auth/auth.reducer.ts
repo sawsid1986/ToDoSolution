@@ -5,11 +5,12 @@ import { initialAuthState } from './auth.model';
 export const authReducer = createReducer(
   initialAuthState,
 
-  on(login, (state, { username }) => {
+  on(login, (state, { username, token }) => {
     return {
       ...state,
       isAuthenticated: true,
       username,
+      token
     }
   }),
 
